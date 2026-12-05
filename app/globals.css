@@ -1,0 +1,49 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Manrope Variable", sans-serif;
+  --font-display: "Outfit Variable", sans-serif;
+  --color-ember: #143F5F;
+  --color-saffron: #FF2A00;
+  --color-ink: #143F5F;
+  --color-line: #D3E1EB;
+  --color-canvas: #FFFFFF;
+  --color-paper: #EFF5F9;
+}
+body { background: var(--color-canvas); color: var(--color-ink); }
+button:not(:disabled), summary, select { cursor: pointer; }
+button:disabled { cursor: not-allowed; }
+:focus-visible { outline: 3px solid var(--color-saffron); outline-offset: 4px; }
+.hero-enter { animation: enter .65s ease both; }
+@keyframes enter { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+
+.store-banner {
+  background: linear-gradient(110deg, #e1edf5, #ffffff);
+}
+.store-panel {
+  box-shadow: 0 10px 30px #5a2d1210;
+}
+.store-enter { animation: enter .35s ease-out both; }
+
+html { scroll-padding-top: 180px; }
+
+footer { border-top: 4px solid #FF2A00 !important; }
+@media (max-width: 639px) {
+  body:has([aria-label="Quick contact"]) { padding-bottom: calc(56px + env(safe-area-inset-bottom)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    main > section:not(:first-child) > div { animation: enter linear both; animation-timeline: view(); animation-range: entry 0% entry 22%; }
+  }
+}
+
+.quantity-step { display: grid; place-items: center; min-width: 44px; min-height: 44px; background: var(--color-paper); transition: background .2s, color .2s; }
+.quantity-step:hover:not(:disabled) { background: var(--color-ink); color: white; }
+.quantity-step:disabled { opacity: .4; }
+.hero-photo { animation: hero-photo-in .75s ease-out both; }
+@keyframes hero-photo-in { from { opacity: .45; transform: scale(1.055); } to { opacity: 1; transform: scale(1); } }
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .interactive-card { transition: transform .25s, border-color .25s, box-shadow .25s; }
+  .interactive-card:hover { transform: translateY(-5px); }
+}
