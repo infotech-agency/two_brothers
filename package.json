@@ -1,10 +1,11 @@
+
 {
   "name": "2brother-storefront",
   "version": "1.0.0",
   "description": "",
   "scripts": {
-    "dev": "next dev --port 3000",
-    "build": "next build",
+    "dev": "next dev --webpack --port 3000",
+    "build": "next build --webpack",
     "start": "next start --port 3000"
   },
   "keywords": [],
