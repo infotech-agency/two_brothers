@@ -57,17 +57,37 @@ async function forward(request, context) {
     );
   }
 
-  const origin = request.headers.get('origin');
-  const allowedOrigin =
-    process.env.STOREFRONT_ORIGIN?.trim().replace(/\/+$/, '') ||
-    request.nextUrl.origin;
+  // const origin = request.headers.get('origin');
+  // const allowedOrigin =
+  //   process.env.STOREFRONT_ORIGIN?.trim().replace(/\/+$/, '') ||
+  //   request.nextUrl.origin;
 
-  if (request.method !== 'GET' && origin && origin !== allowedOrigin) {
-    return Response.json(
-      { success: false, message: 'Origin is not allowed' },
-      { status: 403 }
-    );
-  }
+  // if (request.method !== 'GET' && origin && origin !== allowedOrigin) {
+  //   return Response.json(
+  //     { success: false, message: 'Origin is not allowed' },
+  //     { status: 403 }
+  //   );
+  // }
+
+  const requestOrigin = request.headers.get('origin');
+
+const allowedOrigins = [
+  'http://localhost:3000',
+  'http://127.0.0.1:3000',
+  'https://2brotherkitchensolution.com',
+  'https://www.2brotherkitchensolution.com',
+];
+
+if (
+  request.method !== 'GET' &&
+  requestOrigin &&
+  !allowedOrigins.includes(requestOrigin)
+) {
+  return Response.json(
+    { success: false, message: 'Origin is not allowed' },
+    { status: 403 }
+  );
+}
 
   const backend = (process.env.BACKEND_URL || 'http://localhost:4000')
     .replace(/\/+$/, '');
