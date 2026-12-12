@@ -17,68 +17,237 @@ function Brand() {
   </Link>;
 }
 
+// export function Header() {
+//   const { cart, account } = useStore();
+//   const { data: categories = [] } = useResource('categories');
+//   const router = useRouter();
+//   const menu = useRef(null);
+//   const header = useRef(null);
+//   const spacer = useRef(null);
+//   useEffect(() => {
+//     const observer = new ResizeObserver(() => {
+//       spacer.current.style.height = header.current.offsetHeight + 'px';
+//     });
+//     observer.observe(header.current);
+//     return () => observer.disconnect();
+//   }, []);
+//   const count = cart.items.reduce((total, item) => total + item.qty, 0);
+
+//   return <><div ref={spacer} aria-hidden="true" className="h-[174px] md:h-[126px]" /><header ref={header} className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white shadow-[0_6px_32px_#17140f12]">
+//     <div className="bg-[#EFF5F9] py-2 text-center text-xs font-extrabold tracking-wide text-ink">
+//       Commercial kitchen equipment <span aria-hidden="true" className="mx-2 text-saffron">•</span> Self-pickup or delivery
+//     </div>
+//     <div className={container + ' flex flex-wrap items-center justify-between gap-3 py-4 md:gap-7'}>
+//       <Brand />
+//       <form className="order-last flex min-w-0 basis-full overflow-hidden rounded-sm border border-line bg-canvas md:order-none md:basis-0 md:flex-1"
+//         onSubmit={event => {
+//           event.preventDefault();
+//           const search = new FormData(event.currentTarget).get('search').trim();
+//           router.push('/shop?' + query({ search }));
+//         }}>
+//         <input name="search" type="search" maxLength={120} aria-label="Search products" placeholder="Search kitchen equipment…" className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm" />
+//         <button className="grid w-12 place-items-center bg-saffron text-black transition hover:bg-[#ff502d]" aria-label="Search"><Search size={19} /></button>
+//       </form>
+//       <div className="flex items-center gap-4">
+//         <Link href="/account" className="flex items-center gap-2 text-sm font-bold hover:text-ember" aria-label={account ? 'My account' : 'Sign in'}>
+//           <UserRound size={20} /><span className="hidden sm:block">{account ? 'Account' : 'Sign in'}</span>
+//         </Link>
+//         <Link href="/cart" className="flex items-center gap-2 text-sm font-bold hover:text-ember" aria-label={'Cart, ' + count + ' items'}>
+//           <ShoppingBag size={21} /><span className="hidden sm:block">Cart</span><span className="min-w-6 rounded-full bg-orange-100 px-1.5 py-0.5 text-center text-xs text-ember">{count}</span>
+//         </Link>
+//       </div>
+//     </div>
+//     <div className="border-y border-line">
+//       <nav className={container + ' flex items-center gap-5 text-sm font-bold sm:gap-8'} aria-label="Main navigation">
+//         <details ref={menu} className="group relative" onKeyDown={event => { if (event.key === 'Escape') menu.current.open = false; }}>
+//           <summary className="flex list-none items-center gap-1.5 bg-saffron px-3 py-3 text-black marker:hidden sm:px-5 [&::-webkit-details-marker]:hidden">All categories <ChevronDown size={16} className="group-open:rotate-180" /></summary>
+//           <div className="absolute left-0 top-full z-30 max-h-72 w-64 overflow-auto rounded-b-sm border border-line bg-white p-2 shadow-xl">
+//             <Link onClick={() => { menu.current.open = false; }} href="/categories" className="block rounded-sm px-3 py-2 hover:bg-paper">Browse all categories</Link>
+//             {categories.map(category => <Link key={category._id} onClick={() => { menu.current.open = false; }} href={'/shop?' + query({ category: category.slug || category._id })} className="block rounded-sm px-3 py-2 hover:bg-paper">{category.name}</Link>)}
+//           </div>
+//         </details>
+//         <Link href="/" className="hover:text-ember">Home</Link>
+//         <Link href="/shop" className="hover:text-ember">Shop</Link>
+//         <Link href="/categories" className="hidden hover:text-ember sm:block">Categories</Link>
+//         <details className="relative ml-auto shrink-0">
+//           <summary className="flex list-none items-center gap-1 py-3 marker:hidden [&::-webkit-details-marker]:hidden">Information <ChevronDown size={16} /></summary>
+//           <div className="absolute right-0 z-30 w-48 rounded-b border border-line bg-white p-2 shadow-lg">
+//             {[['about', 'About us'], ['contact', 'Contact'], ['privacy', 'Privacy Policy'], ['shipping', 'Shipping Policy']].map(([path, label]) =>
+//               <Link key={path} href={'/' + path} onClick={event => { event.currentTarget.closest('details').open = false; }} className="block rounded px-3 py-2 hover:bg-paper">{label}</Link>)}
+//           </div>
+//         </details>
+//       </nav>
+//     </div>
+//   </header></>;
+// }
+
 export function Header() {
   const { cart, account } = useStore();
   const { data: categories = [] } = useResource('categories');
   const router = useRouter();
-  const menu = useRef(null);
   const header = useRef(null);
   const spacer = useRef(null);
-  useEffect(() => {
-    const observer = new ResizeObserver(() => {
-      spacer.current.style.height = header.current.offsetHeight + 'px';
-    });
-    observer.observe(header.current);
-    return () => observer.disconnect();
-  }, []);
+
   const count = cart.items.reduce((total, item) => total + item.qty, 0);
 
-  return <><div ref={spacer} aria-hidden="true" className="h-[174px] md:h-[126px]" /><header ref={header} className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white shadow-[0_6px_32px_#17140f12]">
-    <div className="bg-[#EFF5F9] py-2 text-center text-xs font-extrabold tracking-wide text-ink">
-      Commercial kitchen equipment <span aria-hidden="true" className="mx-2 text-saffron">•</span> Self-pickup or delivery
-    </div>
-    <div className={container + ' flex flex-wrap items-center justify-between gap-3 py-4 md:gap-7'}>
-      <Brand />
-      <form className="order-last flex min-w-0 basis-full overflow-hidden rounded-sm border border-line bg-canvas md:order-none md:basis-0 md:flex-1"
-        onSubmit={event => {
-          event.preventDefault();
-          const search = new FormData(event.currentTarget).get('search').trim();
-          router.push('/shop?' + query({ search }));
-        }}>
-        <input name="search" type="search" maxLength={120} aria-label="Search products" placeholder="Search kitchen equipment…" className="min-w-0 flex-1 bg-transparent px-4 py-3 text-sm" />
-        <button className="grid w-12 place-items-center bg-saffron text-black transition hover:bg-[#ff502d]" aria-label="Search"><Search size={19} /></button>
-      </form>
-      <div className="flex items-center gap-4">
-        <Link href="/account" className="flex items-center gap-2 text-sm font-bold hover:text-ember" aria-label={account ? 'My account' : 'Sign in'}>
-          <UserRound size={20} /><span className="hidden sm:block">{account ? 'Account' : 'Sign in'}</span>
-        </Link>
-        <Link href="/cart" className="flex items-center gap-2 text-sm font-bold hover:text-ember" aria-label={'Cart, ' + count + ' items'}>
-          <ShoppingBag size={21} /><span className="hidden sm:block">Cart</span><span className="min-w-6 rounded-full bg-orange-100 px-1.5 py-0.5 text-center text-xs text-ember">{count}</span>
-        </Link>
-      </div>
-    </div>
-    <div className="border-y border-line">
-      <nav className={container + ' flex items-center gap-5 text-sm font-bold sm:gap-8'} aria-label="Main navigation">
-        <details ref={menu} className="group relative" onKeyDown={event => { if (event.key === 'Escape') menu.current.open = false; }}>
-          <summary className="flex list-none items-center gap-1.5 bg-saffron px-3 py-3 text-black marker:hidden sm:px-5 [&::-webkit-details-marker]:hidden">All categories <ChevronDown size={16} className="group-open:rotate-180" /></summary>
-          <div className="absolute left-0 top-full z-30 max-h-72 w-64 overflow-auto rounded-b-sm border border-line bg-white p-2 shadow-xl">
-            <Link onClick={() => { menu.current.open = false; }} href="/categories" className="block rounded-sm px-3 py-2 hover:bg-paper">Browse all categories</Link>
-            {categories.map(category => <Link key={category._id} onClick={() => { menu.current.open = false; }} href={'/shop?' + query({ category: category.slug || category._id })} className="block rounded-sm px-3 py-2 hover:bg-paper">{category.name}</Link>)}
+  useEffect(() => {
+    const element = header.current;
+    const placeholder = spacer.current;
+    if (!element || !placeholder) return;
+
+    function updateHeight() {
+      placeholder.style.height = `${element.offsetHeight}px`;
+    }
+
+    updateHeight();
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(element);
+    return () => observer.disconnect();
+  }, []);
+
+  function handleSearch(event) {
+    event.preventDefault();
+    const search = String(new FormData(event.currentTarget).get('search') ?? '').trim();
+    router.push(search ? '/shop?' + query({ search }) : '/shop');
+  }
+
+  function closeMenu(event) {
+    event.currentTarget.closest('details')?.removeAttribute('open');
+  }
+
+  function handleMenuKeyDown(event) {
+    if (event.key !== 'Escape' || !event.currentTarget.open) return;
+    event.currentTarget.open = false;
+    event.currentTarget.querySelector('summary')?.focus();
+  }
+
+  const actionClass =
+    'relative inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-lg px-2 text-sm font-bold text-[#143F5F] hover:bg-[#EFF5F9] sm:px-3';
+
+  const menuLinkClass =
+    'block rounded-md px-3 py-2.5 text-sm text-[#143F5F] hover:bg-[#EFF5F9]';
+
+  return (
+    <>
+      <div ref={spacer} aria-hidden="true" className="h-[172px] lg:h-[144px]" />
+
+      <header
+        ref={header}
+        className="fixed inset-x-0 top-0 z-40 border-b border-line bg-white shadow-sm"
+      >
+        <div className="bg-[#143F5F] px-3 py-1.5 text-center text-[11px] font-semibold text-white sm:text-xs">
+          Commercial kitchen equipment
+          <span aria-hidden="true" className="mx-2 text-[#FF2A00]">•</span>
+          Self-pickup or delivery
+        </div>
+
+        <div className={container + ' grid grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 gap-y-2 py-2.5 lg:grid-cols-[auto_minmax(0,1fr)_auto] lg:gap-x-6 lg:py-3'}>
+          <Brand />
+
+          <form
+            role="search"
+            onSubmit={handleSearch}
+            className="col-span-2 row-start-2 flex min-w-0 overflow-hidden rounded-lg border border-[#143F5F]/25 bg-[#EFF5F9] focus-within:ring-2 focus-within:ring-[#143F5F]/30 lg:col-span-1 lg:col-start-2 lg:row-start-1"
+          >
+            <input
+              name="search"
+              type="search"
+              maxLength={120}
+              aria-label="Search products"
+              placeholder="Search kitchen equipment…"
+              className="min-h-11 min-w-0 flex-1 bg-transparent px-3 text-sm text-[#143F5F] outline-none sm:px-4"
+            />
+            <button
+              type="submit"
+              aria-label="Search"
+              className="grid w-12 shrink-0 place-items-center bg-[#FF2A00] text-[#171717] hover:bg-[#ff502d] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-[#143F5F]"
+            >
+              <Search size={19} aria-hidden="true" />
+            </button>
+          </form>
+
+          <div className="col-start-2 row-start-1 flex items-center gap-0.5 lg:col-start-3">
+            <Link
+              href="/account"
+              className={actionClass}
+              aria-label={account ? 'My account' : 'Sign in'}
+            >
+              <UserRound size={20} aria-hidden="true" />
+              <span className="hidden sm:inline">{account ? 'Account' : 'Sign in'}</span>
+            </Link>
+
+            <Link href="/cart" className={actionClass} aria-label={`Cart, ${count} items`}>
+              <ShoppingBag size={20} aria-hidden="true" />
+              <span className="hidden sm:inline">Cart</span>
+              <span
+                aria-hidden="true"
+                className="absolute right-0 top-0 min-w-4 rounded-full bg-[#FF2A00] px-1 text-center text-[10px] leading-4 text-[#171717] sm:static"
+              >
+                {count}
+              </span>
+            </Link>
           </div>
-        </details>
-        <Link href="/" className="hover:text-ember">Home</Link>
-        <Link href="/shop" className="hover:text-ember">Shop</Link>
-        <Link href="/categories" className="hidden hover:text-ember sm:block">Categories</Link>
-        <details className="relative ml-auto shrink-0">
-          <summary className="flex list-none items-center gap-1 py-3 marker:hidden [&::-webkit-details-marker]:hidden">Information <ChevronDown size={16} /></summary>
-          <div className="absolute right-0 z-30 w-48 rounded-b border border-line bg-white p-2 shadow-lg">
-            {[['about', 'About us'], ['contact', 'Contact'], ['privacy', 'Privacy Policy'], ['shipping', 'Shipping Policy']].map(([path, label]) =>
-              <Link key={path} href={'/' + path} onClick={event => { event.currentTarget.closest('details').open = false; }} className="block rounded px-3 py-2 hover:bg-paper">{label}</Link>)}
-          </div>
-        </details>
-      </nav>
-    </div>
-  </header></>;
+        </div>
+
+        <div className="border-t border-line bg-[#EFF5F9]">
+          <nav
+            aria-label="Main navigation"
+            className={container + ' flex items-center gap-3 text-xs font-bold text-[#143F5F] sm:gap-6 sm:text-sm'}
+          >
+            <details className="group relative shrink-0" onKeyDown={handleMenuKeyDown}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 rounded-t-md bg-[#143F5F] px-2.5 text-white marker:hidden sm:px-4 [&::-webkit-details-marker]:hidden">
+                Categories
+                <ChevronDown size={15} aria-hidden="true" className="group-open:rotate-180" />
+              </summary>
+
+              <div className="absolute left-0 top-full z-30 max-h-[55vh] w-60 max-w-[85vw] overflow-auto rounded-b-lg border border-line bg-white p-2 shadow-xl">
+                <Link href="/categories" onClick={closeMenu} className={menuLinkClass}>
+                  Browse all categories
+                </Link>
+                {categories.map(category => (
+                  <Link
+                    key={category._id}
+                    onClick={closeMenu}
+                    href={'/shop?' + query({ category: category.slug || category._id })}
+                    className={menuLinkClass}
+                  >
+                    {category.name}
+                  </Link>
+                ))}
+              </div>
+            </details>
+
+            <Link href="/" className="hidden min-h-11 items-center hover:underline sm:inline-flex">
+              Home
+            </Link>
+            <Link href="/shop" className="inline-flex min-h-11 items-center hover:underline">
+              Shop
+            </Link>
+
+            <details className="group relative ml-auto shrink-0" onKeyDown={handleMenuKeyDown}>
+              <summary className="flex min-h-11 cursor-pointer list-none items-center gap-1 marker:hidden [&::-webkit-details-marker]:hidden">
+                Information
+                <ChevronDown size={15} aria-hidden="true" className="group-open:rotate-180" />
+              </summary>
+
+              <div className="absolute right-0 top-full z-30 w-48 rounded-b-lg border border-line bg-white p-2 shadow-xl">
+                {[
+                  ['about', 'About us'],
+                  ['contact', 'Contact'],
+                  ['privacy', 'Privacy Policy'],
+                  ['shipping', 'Shipping Policy'],
+                ].map(([path, label]) => (
+                  <Link key={path} href={'/' + path} onClick={closeMenu} className={menuLinkClass}>
+                    {label}
+                  </Link>
+                ))}
+              </div>
+            </details>
+          </nav>
+        </div>
+      </header>
+    </>
+  );
 }
 
 export function Footer() {
