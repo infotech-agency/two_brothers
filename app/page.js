@@ -1,7 +1,4 @@
-
-
 'use client';
-
 import { useState } from 'react';
 import Link from 'next/link';
 import {
@@ -18,7 +15,6 @@ import { useResource } from '@/lib/use-resource';
 import { CategoryGrid, ProductGrid } from '@/components/catalog';
 import { State, container, primary, secondary } from '@/components/ui';
 import CategorySlider from '@/components/category-slider';
-
 const slides = [
   {
     label: 'Commercial kitchen equipment',

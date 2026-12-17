@@ -531,7 +531,7 @@ export function Checkout() {
     </div>
     <div className="flex justify-between gap-3">
       <dt className="font-bold">GST</dt>
-      <dd className="font-bold">Inclusive of 18% GST</dd>
+      <dd className="font-bold">Price + 18% GST</dd>
     </div>
     <div className="flex justify-between gap-3">
       <dt>Delivery</dt>
