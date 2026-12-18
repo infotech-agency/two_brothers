@@ -1115,8 +1115,8 @@ export function Checkout() {
                       {order
                         ? "Pay online"
                         : pickup
-                          ? "Estimated total"
-                          : "Estimated equipment total"}
+                          ? "Grand total"
+                          : "Grand equipment total"}
                       {separateDelivery && (
                         <span className="block text-xs font-medium">
                           Equipment only
