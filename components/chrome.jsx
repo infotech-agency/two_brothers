@@ -111,8 +111,8 @@ export function Header() {
     09315372068
   </a>
   <span aria-hidden="true" className="text-[#FF2A00]">•</span>
-  <a href="tel:+917988485652" className="whitespace-nowrap hover:underline">
-    07988485652
+  <a href="tel:+918130753604" className="whitespace-nowrap hover:underline">
+    08130753604  &nbsp; &nbsp;Chef Jasdeep 
   </a>
 </div>
         <div
@@ -233,7 +233,7 @@ export function Footer() {
 
   <ul className="space-y-1">
     {[
-      ['+917988485652', '07988485652'],
+      ['+918130753604', '08130753604'],
       ['+919315372068', '09315372068'],
       
     ].map(([phone, label]) => (
@@ -256,7 +256,7 @@ export function Footer() {
           </p>
 
           <ul className="mt-4 flex flex-wrap gap-2" aria-label="Social media">
-            {['WhatsApp'].map(label => {
+            {['WhatsApp','Instagram', 'Facebook'].map(label => {
               const icon = label.toLowerCase();
               const profile = socialProfiles.find(item => item.icon === icon);
               const image = (
